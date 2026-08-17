@@ -724,7 +724,7 @@
   <div class="plate modal">
     <button class="modal-close" id="closeAddFolder">&times;</button>
     <h2>Tambah Folder Drive</h2>
-    <p class="modal-sub">Tempel link folder Google Drive kamu (bukan link satu file). Pastikan folder sudah dibagikan dengan akses "Siapa saja yang memiliki link".</p>
+    <p class="modal-sub">Tempel link folder Google Drive kamu (bukan link satu file). Pastikan folder sudah dibagikan dengan akses "Siapa saja yang memiliki link". Folder ini akan langsung terlihat oleh semua orang yang membuka Zenith Hub.</p>
     <div class="field-plain">
       <label>Nama Folder</label>
       <input type="text" id="folderLabelInput" placeholder="Contoh: Materi Divisi Acara">
@@ -763,7 +763,14 @@
    3) driveApiKey      -> WAJIB diisi supaya tombol "+ Tambah Folder"
                           bisa membaca isi folder Drive secara otomatis.
                           Cara mendapatkannya ada di pesan penjelasan.
-   4) files[]          -> daftar berkas/folder MANUAL (opsional).
+   4) firebaseDbUrl    -> WAJIB diisi supaya folder yang ditambahkan
+                          lewat tombol "+ Tambah Folder" tersimpan
+                          BERSAMA — jadi semua orang yang buka link
+                          Zenith Hub ikut melihatnya, bukan cuma kamu
+                          sendiri di browser kamu. Ambil dari Firebase
+                          Realtime Database (gratis, langkahnya ada di
+                          pesan penjelasan).
+   5) files[]          -> daftar berkas/folder MANUAL (opsional).
         {
           name: "Nama yang tampil",
           desc: "Deskripsi singkat",
@@ -774,13 +781,14 @@
       { ... }, lalu ganti isinya. Boleh sebanyak apapun.
       Folder yang ditambahkan lewat tombol "+ Tambah Folder" di
       halaman TIDAK perlu ditulis di sini — itu otomatis tersimpan
-      di browser kamu.
+      dan langsung terlihat oleh semua orang.
    ================================================================ */
 
   const ZENITH_CONFIG = {
     password: "zenithgen2027",
     sessionMinutes: 30,
     driveApiKey: "AIzaSyDwjvjM14BI3p7lx2GtmsircXn_913n6wM",
+    firebaseDbUrl: "https://zenithgeneration-hub-default-rtdb.asia-southeast1.firebasedatabase.app/",
     subtitle: "Pusat berkas Zenith Generation",
     files: [
       {
@@ -826,17 +834,54 @@
   hubSubtitle.textContent = ZENITH_CONFIG.subtitle || "Pusat berkas Zenith Generation";
 
   const SESSION_KEY = 'zenithHubUnlockedUntil';
-  const FOLDERS_KEY = 'zenithHubFolders';
+  const FOLDERS_KEY = 'zenithHubFolders'; // fallback name, only used if Firebase isn't set up
 
   function openIconSVG(){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   }
 
-  function getSavedFolders(){
+  function firebaseReady(){
+    return ZENITH_CONFIG.firebaseDbUrl && !ZENITH_CONFIG.firebaseDbUrl.includes('MASUKKAN');
+  }
+
+  // Shared folder list (Firebase Realtime Database) — everyone who opens
+  // Zenith Hub sees the same list. Falls back to this browser only
+  // (localStorage) if firebaseDbUrl hasn't been configured yet.
+  async function getSavedFolders(){
+    if (firebaseReady()){
+      try{
+        const res = await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders.json`);
+        const data = await res.json();
+        if (!data) return [];
+        return Object.keys(data).map(key => ({ ...data[key], id: key }));
+      } catch(e){
+        return [];
+      }
+    }
     try{ return JSON.parse(localStorage.getItem(FOLDERS_KEY) || '[]'); }
     catch(e){ return []; }
   }
-  function saveFolders(list){
+
+  async function addSavedFolder(entry){
+    if (firebaseReady()){
+      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: entry.name, folderId: entry.folderId })
+      });
+      return;
+    }
+    const list = await getSavedFolders();
+    list.push(entry);
+    localStorage.setItem(FOLDERS_KEY, JSON.stringify(list));
+  }
+
+  async function deleteSavedFolder(id){
+    if (firebaseReady()){
+      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders/${id}.json`, { method: 'DELETE' });
+      return;
+    }
+    const list = (await getSavedFolders()).filter(x => x.id !== id);
     localStorage.setItem(FOLDERS_KEY, JSON.stringify(list));
   }
 
@@ -867,12 +912,17 @@
     return '📄';
   }
 
-  function renderFiles(filter){
-    const q = (filter || '').trim().toLowerCase();
-    fileGrid.innerHTML = '';
+  let foldersCache = []; // last-loaded shared folder list, so search filtering is instant
 
+  async function renderFiles(filter){
+    const q = (filter || '').trim().toLowerCase();
+    fileGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Memuat...</div>`;
+
+    foldersCache = await getSavedFolders();
+
+    fileGrid.innerHTML = '';
     const manual = ZENITH_CONFIG.files.map(f => ({...f, kind:'manual'}));
-    const dynamic = getSavedFolders().map(f => ({...f, kind:'folder', icon:'📁'}));
+    const dynamic = foldersCache.map(f => ({...f, kind:'folder', icon:'📁'}));
     const all = [...dynamic, ...manual];
 
     const items = all.filter(f =>
@@ -896,10 +946,10 @@
         div.querySelector('.open').addEventListener('click', () => browseFolder(f.folderId, f.name));
         div.querySelector('h3').addEventListener('click', () => browseFolder(f.folderId, f.name));
         div.querySelector('.card-icon').addEventListener('click', () => browseFolder(f.folderId, f.name));
-        div.querySelector('.card-del').addEventListener('click', (e) => {
+        div.querySelector('.card-del').addEventListener('click', async (e) => {
           e.stopPropagation();
-          const list = getSavedFolders().filter(x => x.id !== f.id);
-          saveFolders(list);
+          div.style.opacity = '.4';
+          await deleteSavedFolder(f.id);
           renderFiles(searchInput.value);
         });
         fileGrid.appendChild(div);
@@ -957,9 +1007,7 @@
     try{
       // Verify the folder is reachable before saving it
       await fetchFolderContents(folderId);
-      const list = getSavedFolders();
-      list.push({ id: 'f_' + Date.now(), name: label, folderId });
-      saveFolders(list);
+      await addSavedFolder({ id: 'f_' + Date.now(), name: label, folderId });
       hideAddOverlay();
       renderFiles(searchInput.value);
     } catch(err){
