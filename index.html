@@ -751,13 +751,34 @@
   </div>
 </div>
 
+<!-- ============ DELETE CONFIRM MODAL ============ -->
+<div class="overlay" id="deleteOverlay">
+  <div class="plate modal">
+    <button class="modal-close" id="closeDelete">&times;</button>
+    <h2>Hapus Folder</h2>
+    <p class="modal-sub" id="deleteFolderName">Masukkan sandi untuk menghapus folder ini dari daftar.</p>
+    <div class="field-plain">
+      <label>Sandi Hapus</label>
+      <input type="password" id="deletePwInput" placeholder="Sandi hapus">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelDelete" type="button">Batal</button>
+      <button class="btn-primary" id="confirmDelete" type="button" style="border-color:var(--danger);">Hapus</button>
+    </div>
+    <div class="modal-msg" id="deleteMsg"></div>
+  </div>
+</div>
+
 <script>
 /* ================================================================
    ZENITH_CONFIG
    Ini satu-satunya bagian yang perlu kamu ubah.
 
    1) password        -> ganti teks di dalam tanda kutip.
-   2) sessionMinutes   -> berapa lama gerbang tetap terbuka tanpa
+   2) deletePassword   -> sandi yang diminta setiap kali ada yang mau
+                          menghapus folder dari daftar. Bisa beda dari
+                          sandi masuk utama.
+   3) sessionMinutes   -> berapa lama gerbang tetap terbuka tanpa
                           perlu memasukkan sandi lagi (0 = selalu
                           minta sandi tiap buka halaman).
    3) driveApiKey      -> WAJIB diisi supaya tombol "+ Tambah Folder"
@@ -786,9 +807,10 @@
 
   const ZENITH_CONFIG = {
     password: "zenithgen2027",
+    deletePassword: "sekreorangganteng",
     sessionMinutes: 30,
-    driveApiKey: "AIzaSyDwjvjM14BI3p7lx2GtmsircXn_913n6wM",
-    firebaseDbUrl: "https://zenithgeneration-hub-default-rtdb.asia-southeast1.firebasedatabase.app/",
+    driveApiKey: "MASUKKAN_API_KEY_DRIVE_DISINI",
+    firebaseDbUrl: "MASUKKAN_URL_FIREBASE_DISINI",
     subtitle: "Pusat berkas Zenith Generation",
     files: [
       {
@@ -830,6 +852,14 @@
   const browseTitle = document.getElementById('browseTitle');
   const breadcrumbs = document.getElementById('breadcrumbs');
   const browseList = document.getElementById('browseList');
+
+  const deleteOverlay = document.getElementById('deleteOverlay');
+  const closeDelete = document.getElementById('closeDelete');
+  const cancelDelete = document.getElementById('cancelDelete');
+  const confirmDelete = document.getElementById('confirmDelete');
+  const deletePwInput = document.getElementById('deletePwInput');
+  const deleteMsg = document.getElementById('deleteMsg');
+  const deleteFolderName = document.getElementById('deleteFolderName');
 
   hubSubtitle.textContent = ZENITH_CONFIG.subtitle || "Pusat berkas Zenith Generation";
 
@@ -946,11 +976,9 @@
         div.querySelector('.open').addEventListener('click', () => browseFolder(f.folderId, f.name));
         div.querySelector('h3').addEventListener('click', () => browseFolder(f.folderId, f.name));
         div.querySelector('.card-icon').addEventListener('click', () => browseFolder(f.folderId, f.name));
-        div.querySelector('.card-del').addEventListener('click', async (e) => {
+        div.querySelector('.card-del').addEventListener('click', (e) => {
           e.stopPropagation();
-          div.style.opacity = '.4';
-          await deleteSavedFolder(f.id);
-          renderFiles(searchInput.value);
+          openDeleteConfirm(f.id, f.name);
         });
         fileGrid.appendChild(div);
       } else {
@@ -1108,6 +1136,47 @@
 
   closeBrowse.addEventListener('click', () => browseOverlay.classList.remove('visible'));
   browseOverlay.addEventListener('click', (e) => { if (e.target === browseOverlay) browseOverlay.classList.remove('visible'); });
+
+  /* ---------- Delete confirm modal (asks for delete password) ---------- */
+  let pendingDeleteId = null;
+
+  function openDeleteConfirm(id, name){
+    pendingDeleteId = id;
+    deleteFolderName.textContent = `Masukkan sandi untuk menghapus "${name}" dari daftar.`;
+    deletePwInput.value = '';
+    deleteMsg.textContent = '';
+    deleteOverlay.classList.add('visible');
+    deletePwInput.focus();
+  }
+  function hideDeleteConfirm(){
+    deleteOverlay.classList.remove('visible');
+    pendingDeleteId = null;
+  }
+
+  closeDelete.addEventListener('click', hideDeleteConfirm);
+  cancelDelete.addEventListener('click', hideDeleteConfirm);
+  deleteOverlay.addEventListener('click', (e) => { if (e.target === deleteOverlay) hideDeleteConfirm(); });
+
+  confirmDelete.addEventListener('click', async () => {
+    if (deletePwInput.value !== ZENITH_CONFIG.deletePassword){
+      deleteMsg.textContent = 'Sandi salah.';
+      deletePwInput.value = '';
+      deletePwInput.focus();
+      return;
+    }
+    if (!pendingDeleteId) return;
+    confirmDelete.textContent = 'Menghapus...';
+    confirmDelete.disabled = true;
+    await deleteSavedFolder(pendingDeleteId);
+    confirmDelete.textContent = 'Hapus';
+    confirmDelete.disabled = false;
+    hideDeleteConfirm();
+    renderFiles(searchInput.value);
+  });
+
+  deletePwInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') confirmDelete.click();
+  });
 
   function unlock(){
     gate.style.display = 'none';
