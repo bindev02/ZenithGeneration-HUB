@@ -260,6 +260,211 @@
   }
 
   /* ============================================================
+     INTRO (Aether Zenithius welcome screen)
+     ============================================================ */
+  #intro{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 20px;
+  }
+  .intro-card{
+    width:100%;
+    max-width:620px;
+    padding:40px 36px 34px;
+    text-align:center;
+    animation:riseIn .9s cubic-bezier(.16,1,.3,1) both;
+  }
+  .intro-figure{
+    width:190px;
+    margin:2px auto 6px;
+    filter:drop-shadow(0 14px 34px rgba(61,107,255,.4));
+  }
+  .intro-figure img{width:100%;display:block;}
+  .intro-name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--jewel-glow);
+    margin-bottom:4px;
+  }
+  .intro-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:.05em;
+    background:linear-gradient(180deg,#f2f5ff 10%, var(--silver) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:18px;
+  }
+  .intro-body{
+    text-align:left;
+    font-size:13px;
+    line-height:1.75;
+    color:var(--silver);
+    background:rgba(6,11,30,.5);
+    border:1px solid rgba(150,170,220,.14);
+    border-radius:6px;
+    padding:18px 20px;
+    margin-bottom:22px;
+  }
+  .intro-body p{margin-bottom:10px;}
+  .intro-body p:last-child{margin-bottom:0;}
+  .intro-body b{color:var(--silver-bright); font-weight:600;}
+  .intro-actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .intro-actions .enter-btn{margin-top:0;}
+  .intro-link{
+    background:none;
+    border:none;
+    color:var(--silver-dim);
+    font-family:var(--font-body);
+    font-size:12px;
+    letter-spacing:.03em;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+    padding:6px;
+  }
+  .intro-link:hover{color:var(--jewel-glow);}
+
+  /* ---------- Hidden admin entry point (deliberately unobtrusive) ---------- */
+  .toprow-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .admin-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    border:none;
+    background:var(--steel-line);
+    opacity:.4;
+    cursor:pointer;
+    padding:0;
+    transition:opacity .25s ease, background .25s ease, box-shadow .25s ease;
+  }
+  .admin-dot:hover{
+    opacity:1;
+    background:var(--jewel-glow);
+    box-shadow:0 0 10px 2px rgba(95,135,255,.5);
+  }
+  .back-link{
+    display:inline-block;
+    background:none;
+    border:none;
+    color:var(--silver-dim);
+    font-size:12px;
+    letter-spacing:.03em;
+    cursor:pointer;
+    margin-bottom:18px;
+    padding:4px 0;
+  }
+  .back-link:hover{color:var(--jewel-glow);}
+
+  /* ============================================================
+     TABS (Folder Luar / Berkas Utama)
+     ============================================================ */
+  .tab-bar{
+    display:flex;
+    gap:10px;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    flex:1;
+    min-width:180px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:3px;
+    padding:14px 18px;
+    background:linear-gradient(180deg, var(--navy-panel), #0a1330);
+    border:1px solid var(--steel-line);
+    border-radius:6px;
+    cursor:pointer;
+    text-align:left;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .tab-btn:hover{transform:translateY(-2px); border-color:var(--jewel-glow);}
+  .tab-btn.active{
+    border-color:var(--jewel-glow);
+    box-shadow:0 14px 32px -16px rgba(61,107,255,.55), inset 0 0 0 1px rgba(95,135,255,.25);
+  }
+  .tab-btn .tab-label{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:.04em;
+    color:var(--silver-bright);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .tab-btn .tab-desc{
+    font-size:11px;
+    color:var(--silver-dim);
+    letter-spacing:.01em;
+  }
+  .tab-btn .tab-pill{
+    margin-left:auto;
+    font-size:9px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:2px 7px;
+    border-radius:3px;
+  }
+  .tab-pill.open{color:#7fe2a8; background:rgba(127,226,168,.12); border:1px solid rgba(127,226,168,.35);}
+  .tab-pill.locked{color:var(--jewel-glow); background:rgba(61,107,255,.12); border:1px solid rgba(95,135,255,.35);}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:riseIn .5s cubic-bezier(.16,1,.3,1) both;}
+
+  /* ---------- Inline password gate for Berkas Utama tab ---------- */
+  .inline-gate{
+    max-width:380px;
+    margin:10px auto 30px;
+    padding:30px 26px 26px;
+    text-align:center;
+  }
+  .inline-gate .gate-sub{margin-bottom:22px;}
+
+  /* ---------- File preview thumbnails ---------- */
+  .card-icon.has-preview{
+    width:100%;
+    height:120px;
+    border-radius:5px;
+    overflow:hidden;
+    background:radial-gradient(circle at 30% 25%, #24356e, #0c142f);
+  }
+  .card-icon.has-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .browse-item .bi-icon.has-thumb{
+    width:30px; height:30px;
+    border-radius:4px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .browse-item .bi-icon.has-thumb img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+
+  /* ============================================================
      HUB (unlocked view)
      ============================================================ */
   #hub{
@@ -528,6 +733,116 @@
     border-color:var(--jewel);
     box-shadow:0 0 0 3px rgba(61,107,255,.16);
   }
+  .modal .field-plain select{
+    width:100%;
+    padding:12px 14px;
+    background:#060b1e;
+    border:1px solid var(--steel-line);
+    border-radius:4px;
+    color:var(--silver-bright);
+    font-size:13.5px;
+    font-family:var(--font-body);
+    outline:none;
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b0c4' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    background-size:16px;
+  }
+  .modal .field-plain select:focus{
+    border-color:var(--jewel);
+    box-shadow:0 0 0 3px rgba(61,107,255,.16);
+  }
+
+  /* ---------- Manual-folder inline add row (inside browse modal) ---------- */
+  .manual-add-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px;
+    margin-bottom:12px;
+    background:#080e24;
+    border:1px solid var(--steel-line);
+    border-radius:4px;
+  }
+  .manual-add-row input, .manual-add-row select{
+    background:#060b1e;
+    border:1px solid var(--steel-line);
+    border-radius:4px;
+    color:var(--silver-bright);
+    font-size:12.5px;
+    font-family:var(--font-body);
+    padding:9px 10px;
+    outline:none;
+  }
+  .manual-add-row input:focus, .manual-add-row select:focus{
+    border-color:var(--jewel);
+  }
+  .manual-add-row .man-name{flex:2; min-width:120px;}
+  .manual-add-row .man-url{flex:3; min-width:140px;}
+  .manual-add-row .man-type{flex:1; min-width:100px;}
+  .manual-add-row button{
+    padding:9px 14px;
+    border-radius:4px;
+    border:1px solid #56699e;
+    background:linear-gradient(180deg, #1c2c5e, #0e1938 65%, #0a1330);
+    color:var(--silver-bright);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .manual-add-row button:hover{border-color:var(--jewel-glow);}
+  .manual-add-msg{
+    width:100%;
+    font-size:11.5px;
+    color:var(--danger);
+    min-height:14px;
+  }
+
+  /* ---------- Preview lightbox (images & PDFs) ---------- */
+  #previewOverlay .modal{
+    max-width:900px;
+    width:94vw;
+    max-height:92vh;
+    padding:20px;
+  }
+  #previewOverlay h2{
+    font-size:14px;
+    padding-right:26px;
+    word-break:break-word;
+  }
+  .preview-body{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:auto;
+    min-height:200px;
+    background:#02040c;
+    border-radius:4px;
+    border:1px solid var(--steel-line);
+  }
+  .preview-body img{
+    max-width:100%;
+    max-height:78vh;
+    display:block;
+    margin:auto;
+  }
+  .preview-body iframe{
+    width:100%;
+    height:74vh;
+    border:none;
+    display:block;
+  }
+  .preview-fallback{
+    padding:40px 20px;
+    text-align:center;
+    color:var(--silver-dim);
+    font-size:12.5px;
+  }
+  .preview-fallback a{color:var(--jewel-glow);}
   .modal-actions{
     display:flex;
     gap:10px;
@@ -662,6 +977,10 @@
     .gate-title{font-size:25px;}
     .crest{width:104px;}
     .toolbar{flex-direction:column;}
+    .intro-card{padding:30px 20px 26px;}
+    .intro-figure{width:140px;}
+    .intro-title{font-size:22px;}
+    .tab-bar{flex-direction:column;}
   }
 </style>
 </head>
@@ -669,31 +988,30 @@
 
 <div class="starfield"></div>
 
-<!-- ============ PASSWORD GATE ============ -->
-<div id="gate">
-  <div class="plate gate-card">
+<!-- ============ INTRO (Aether Zenithius welcome) ============ -->
+<div id="intro">
+  <div class="plate intro-card">
     <span class="rivet tl"></span><span class="rivet tr"></span>
     <span class="rivet bl"></span><span class="rivet br"></span>
 
-    <div class="crest"><img src="zenith-logo.png" alt="Zenith Generation crest"></div>
-    <div class="gate-eyebrow">Akses Terbatas</div>
-    <div class="gate-title">ZENITH HUB</div>
-    <p class="gate-sub">Masukkan kata sandi untuk membuka pusat berkas Zenith Generation.</p>
+    <div class="intro-figure"><img src="aether-zenithius.png" alt="Aether Zenithius"></div>
+    <div class="intro-name">Aether Zenithius</div>
+    <div class="intro-title">Selamat Datang di Zenith Hub</div>
 
-    <form id="gateForm" autocomplete="off">
-      <div class="field">
-        <input type="password" id="pwInput" placeholder="Kata sandi" autocomplete="off">
-        <button type="button" id="togglePw">LIHAT</button>
-      </div>
-      <button type="submit" class="enter-btn">Buka Gerbang</button>
-      <div class="gate-error" id="gateError"></div>
-    </form>
+    <div class="intro-body">
+      <p>Zenith Hub punya <b>dua ruang</b>. <b>Folder Luar</b> bisa langsung dijelajahi siapa saja tanpa sandi — cocok untuk berkas yang memang boleh dibagikan bebas. <b>Berkas Utama</b> terkunci sandi dan hanya untuk berkas inti Zenith Generation.</p>
+      <p>Cara pakainya: buka sebuah folder, lalu tekan <b>Lihat</b> untuk membuka berkas di tab baru, atau <b>Unduh</b> untuk langsung menyimpannya ke perangkatmu.</p>
+      <p>Menghapus folder dari daftar Folder Luar tetap butuh sandi hapus tersendiri, jadi daftarnya aman dari perubahan iseng.</p>
+    </div>
 
-    <div class="gate-footer">ZENITH GENERATION · THE BEGINNING OF GREATNESS</div>
+    <div class="intro-actions">
+      <button class="enter-btn" id="introToOuter">Masuk ke Folder Luar</button>
+      <button class="intro-link" id="introToMain">Saya admin — langsung ke Berkas Utama</button>
+    </div>
   </div>
 </div>
 
-<!-- ============ HUB (unlocked) ============ -->
+<!-- ============ HUB (main shell) ============ -->
 <div id="hub">
   <div class="hub-inner">
     <div class="hub-toprow">
@@ -704,32 +1022,122 @@
           <p id="hubSubtitle">Pusat berkas Zenith Generation</p>
         </div>
       </div>
-      <button class="lock-btn" id="lockBtn">Kunci Kembali</button>
-    </div>
-
-    <div class="toolbar">
-      <div class="search">
-        <input type="text" id="searchInput" placeholder="Cari berkas atau folder...">
+      <div class="toprow-actions">
+        <button class="lock-btn" id="backToIntro">&larr; Kembali ke Perkenalan</button>
+        <button class="admin-dot" id="adminAccessBtn" aria-label="Admin" title=""></button>
       </div>
-      <button class="add-btn" id="openAddFolder">+ Tambah Folder</button>
     </div>
 
-    <div class="grid" id="fileGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none;">Tidak ada berkas yang cocok.</div>
+    <!-- ---- Folder Luar panel (default view, open access) ---- -->
+    <div class="tab-panel active" id="panelOuter">
+      <div class="toolbar">
+        <div class="search">
+          <input type="text" id="searchInputOuter" placeholder="Cari folder...">
+        </div>
+      </div>
+      <div class="grid" id="outerGrid"></div>
+      <div class="empty-state" id="outerEmptyState" style="display:none;">Belum ada folder luar.</div>
+    </div>
+
+    <!-- ---- Berkas Utama panel (only reachable via the admin dot / intro link) ---- -->
+    <div class="tab-panel" id="panelMain">
+      <button class="back-link" id="backToOuterFromMain">&larr; Kembali ke Folder Luar</button>
+
+      <div class="plate inline-gate" id="mainGateCard">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="gate-eyebrow">Akses Terbatas</div>
+        <div class="gate-title" style="font-size:22px;">Berkas Utama</div>
+        <p class="gate-sub">Masukkan kata sandi untuk membuka berkas inti Zenith Generation.</p>
+        <form id="mainGateForm" autocomplete="off">
+          <div class="field">
+            <input type="password" id="mainPwInput" placeholder="Kata sandi" autocomplete="off">
+          </div>
+          <button type="button" id="mainGateSubmitBtn" class="enter-btn">Buka Berkas Utama</button>
+          <div class="gate-error" id="mainGateError"></div>
+        </form>
+      </div>
+
+      <div id="mainContent" style="display:none;">
+        <div class="toolbar">
+          <div class="search">
+            <input type="text" id="searchInputMain" placeholder="Cari berkas...">
+          </div>
+          <button class="add-btn" id="openAddFile">+ Tambah Berkas</button>
+          <button class="add-btn" id="openAddMainFolder">+ Tambah Folder</button>
+          <button class="add-btn" id="lockMainBtn" style="background:transparent;">Kunci Berkas Utama</button>
+        </div>
+        <div class="grid" id="mainGrid"></div>
+        <div class="empty-state" id="mainEmptyState" style="display:none;">Tidak ada berkas yang cocok.</div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ============ ADD FOLDER MODAL ============ -->
+<!-- ============ ADD FILE MODAL (Berkas Utama only) ============ -->
+<div class="overlay" id="addFileOverlay">
+  <div class="plate modal">
+    <button class="modal-close" id="closeAddFile">&times;</button>
+    <h2>Tambah Berkas</h2>
+    <p class="modal-sub">Tempel link satu berkas Google Drive (bukan folder). Berkas ini akan tampil di Berkas Utama untuk semua orang yang tahu sandi.</p>
+    <div class="field-plain">
+      <label>Nama Berkas</label>
+      <input type="text" id="fileLabelInput" placeholder="Contoh: Panduan Acara.pdf">
+    </div>
+    <div class="field-plain">
+      <label>Deskripsi (opsional)</label>
+      <input type="text" id="fileDescInput" placeholder="Deskripsi singkat">
+    </div>
+    <div class="field-plain">
+      <label>Link Berkas Google Drive</label>
+      <input type="text" id="fileUrlInput" placeholder="https://drive.google.com/file/d/...">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelAddFile" type="button">Batal</button>
+      <button class="btn-primary" id="submitAddFile" type="button">Tambahkan</button>
+    </div>
+    <div class="modal-msg" id="addFileMsg"></div>
+  </div>
+</div>
+
+<!-- ============ SIMPLE CONFIRM MODAL (Berkas Utama delete — no password needed, already inside locked area) ============ -->
+<div class="overlay" id="confirmOverlay">
+  <div class="plate modal">
+    <button class="modal-close" id="closeConfirm">&times;</button>
+    <h2>Hapus dari Berkas Utama</h2>
+    <p class="modal-sub" id="confirmMsg">Hapus item ini dari daftar?</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelConfirm" type="button">Batal</button>
+      <button class="btn-primary" id="confirmConfirm" type="button" style="border-color:var(--danger);">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD FOLDER MODAL (used for both Folder Luar and Berkas Utama, via addFolderTarget) ============ -->
 <div class="overlay" id="addOverlay">
   <div class="plate modal">
     <button class="modal-close" id="closeAddFolder">&times;</button>
-    <h2>Tambah Folder Drive</h2>
-    <p class="modal-sub">Tempel link folder Google Drive kamu (bukan link satu file). Pastikan folder sudah dibagikan dengan akses "Siapa saja yang memiliki link". Folder ini akan langsung terlihat oleh semua orang yang membuka Zenith Hub.</p>
+    <h2 id="addFolderTitle">Tambah Folder</h2>
+    <p class="modal-sub" id="addFolderSub">Buat folder baru dan pilih ke mana folder ini ditaruh serta tipenya.</p>
     <div class="field-plain">
       <label>Nama Folder</label>
       <input type="text" id="folderLabelInput" placeholder="Contoh: Materi Divisi Acara">
     </div>
     <div class="field-plain">
+      <label>Taruh Di</label>
+      <select id="folderTargetSelect">
+        <option value="outer">Folder Luar (terbuka untuk semua)</option>
+        <option value="main">Berkas Utama (perlu sandi)</option>
+      </select>
+    </div>
+    <div class="field-plain">
+      <label>Tipe Folder</label>
+      <select id="folderTypeSelect">
+        <option value="drive">Folder Google Drive (pakai link)</option>
+        <option value="manual">Folder Manual (tanpa link, isi belakangan)</option>
+      </select>
+    </div>
+    <div class="field-plain" id="folderUrlField">
       <label>Link Folder Google Drive</label>
       <input type="text" id="folderUrlInput" placeholder="https://drive.google.com/drive/folders/...">
     </div>
@@ -748,6 +1156,15 @@
     <h2 id="browseTitle">Folder</h2>
     <div class="breadcrumbs" id="breadcrumbs"></div>
     <div class="browse-list" id="browseList"></div>
+  </div>
+</div>
+
+<!-- ============ PREVIEW LIGHTBOX (images & PDFs) ============ -->
+<div class="overlay" id="previewOverlay">
+  <div class="plate modal">
+    <button class="modal-close" id="closePreview">&times;</button>
+    <h2 id="previewTitle">Pratinjau</h2>
+    <div class="preview-body" id="previewBody"></div>
   </div>
 </div>
 
@@ -774,35 +1191,54 @@
    ZENITH_CONFIG
    Ini satu-satunya bagian yang perlu kamu ubah.
 
-   1) password        -> ganti teks di dalam tanda kutip.
+   1) password        -> sandi untuk membuka tab "Berkas Utama" saja.
+                          Folder Luar TIDAK butuh sandi ini sama sekali.
    2) deletePassword   -> sandi yang diminta setiap kali ada yang mau
-                          menghapus folder dari daftar. Bisa beda dari
-                          sandi masuk utama.
-   3) sessionMinutes   -> berapa lama gerbang tetap terbuka tanpa
-                          perlu memasukkan sandi lagi (0 = selalu
-                          minta sandi tiap buka halaman).
-   3) driveApiKey      -> WAJIB diisi supaya tombol "+ Tambah Folder"
-                          bisa membaca isi folder Drive secara otomatis.
+                          menghapus folder dari daftar Folder Luar.
+                          Bisa beda dari sandi Berkas Utama.
+   3) sessionMinutes   -> berapa lama tab Berkas Utama tetap terbuka
+                          tanpa perlu memasukkan sandi lagi (0 = selalu
+                          minta sandi tiap kali tab dibuka).
+   4) driveApiKey      -> WAJIB diisi supaya tombol "+ Tambah Folder"
+                          dan pratinjau berkas bisa membaca isi folder
+                          Drive secara otomatis (termasuk thumbnail-nya).
                           Cara mendapatkannya ada di pesan penjelasan.
-   4) firebaseDbUrl    -> WAJIB diisi supaya folder yang ditambahkan
+   5) firebaseDbUrl    -> WAJIB diisi supaya folder yang ditambahkan
                           lewat tombol "+ Tambah Folder" tersimpan
                           BERSAMA — jadi semua orang yang buka link
                           Zenith Hub ikut melihatnya, bukan cuma kamu
                           sendiri di browser kamu. Ambil dari Firebase
                           Realtime Database (gratis, langkahnya ada di
                           pesan penjelasan).
-   5) files[]          -> daftar berkas/folder MANUAL (opsional).
+   6) files[]          -> daftar berkas MANUAL untuk tab "Berkas Utama"
+                          (yang terkunci sandi).
         {
           name: "Nama yang tampil",
           desc: "Deskripsi singkat",
-          icon: "📁",              // emoji apa saja
+          icon: "📄",              // emoji, dipakai kalau preview kosong
+          preview: "https://.../thumbnail.jpg", // opsional: gambar pratinjau
           url: "https://drive.google.com/..."   // link Drive kamu
         }
       Tambah baris baru dengan menyalin salah satu blok
-      { ... }, lalu ganti isinya. Boleh sebanyak apapun.
+      { ... }, lalu ganti isinya. Boleh sebanyak apapun. Field
+      "preview" boleh dikosongkan / dihapus kalau tidak ada gambarnya —
+      ikon emoji akan dipakai sebagai gantinya.
       Folder yang ditambahkan lewat tombol "+ Tambah Folder" di
-      halaman TIDAK perlu ditulis di sini — itu otomatis tersimpan
-      dan langsung terlihat oleh semua orang.
+      halaman TIDAK perlu ditulis di sini — itu otomatis tersimpan.
+
+   CATATAN FITUR TAMBAH FOLDER:
+   - Tombol "+ Tambah Folder" HANYA ada di dalam Berkas Utama (perlu
+     sandi). Folder Luar tidak punya tombol tambah sama sekali —
+     orang luar cuma bisa melihat & mengunduh.
+   - Saat menambah folder dari Berkas Utama, admin memilih sendiri
+     folder itu mau ditaruh di "Folder Luar" (terbuka untuk semua)
+     atau tetap di "Berkas Utama" (perlu sandi).
+   - Admin juga memilih tipe folder: "Google Drive" (perlu link
+     folder yang sudah dibagikan) atau "Manual" (tanpa link sama
+     sekali — isinya ditambahkan belakangan, satu per satu, dari
+     dalam Berkas Utama lewat tombol "+ Tambah" di jendela folder).
+   - Gambar dan PDF (baik dari Drive maupun folder manual) dibuka
+     sebagai pratinjau besar langsung di dalam Hub, tanpa tab baru.
    ================================================================ */
 
   const ZENITH_CONFIG = {
@@ -817,6 +1253,7 @@
         name: "Contoh File",
         desc: "Ganti dengan deskripsi berkasmu",
         icon: "📄",
+        preview: "",
         url: "https://drive.google.com/file/d/GANTI_DENGAN_ID_FILE/view"
       }
     ]
@@ -826,26 +1263,67 @@
    Tidak perlu diubah di bawah ini.
    ================================================================ */
 
-  const gate = document.getElementById('gate');
+  const intro = document.getElementById('intro');
   const hub = document.getElementById('hub');
-  const gateForm = document.getElementById('gateForm');
-  const pwInput = document.getElementById('pwInput');
-  const gateError = document.getElementById('gateError');
-  const togglePw = document.getElementById('togglePw');
-  const lockBtn = document.getElementById('lockBtn');
-  const searchInput = document.getElementById('searchInput');
-  const fileGrid = document.getElementById('fileGrid');
-  const emptyState = document.getElementById('emptyState');
+  const introToOuter = document.getElementById('introToOuter');
+  const introToMain = document.getElementById('introToMain');
+  const backToIntro = document.getElementById('backToIntro');
   const hubSubtitle = document.getElementById('hubSubtitle');
 
-  const openAddFolder = document.getElementById('openAddFolder');
+  const adminAccessBtn = document.getElementById('adminAccessBtn');
+  const backToOuterFromMain = document.getElementById('backToOuterFromMain');
+  const panelOuter = document.getElementById('panelOuter');
+  const panelMain = document.getElementById('panelMain');
+
+  const searchInputOuter = document.getElementById('searchInputOuter');
+  const outerGrid = document.getElementById('outerGrid');
+  const outerEmptyState = document.getElementById('outerEmptyState');
+
+  const mainGateCard = document.getElementById('mainGateCard');
+  const mainContent = document.getElementById('mainContent');
+  const mainGateForm = document.getElementById('mainGateForm');
+  const mainGateSubmitBtn = document.getElementById('mainGateSubmitBtn');
+  const mainPwInput = document.getElementById('mainPwInput');
+  const mainGateError = document.getElementById('mainGateError');
+  const lockMainBtn = document.getElementById('lockMainBtn');
+  const searchInputMain = document.getElementById('searchInputMain');
+  const mainGrid = document.getElementById('mainGrid');
+  const mainEmptyState = document.getElementById('mainEmptyState');
+
+  const openAddMainFolder = document.getElementById('openAddMainFolder');
   const addOverlay = document.getElementById('addOverlay');
+  const addFolderTitle = document.getElementById('addFolderTitle');
+  const addFolderSub = document.getElementById('addFolderSub');
   const closeAddFolder = document.getElementById('closeAddFolder');
   const cancelAddFolder = document.getElementById('cancelAddFolder');
   const submitAddFolder = document.getElementById('submitAddFolder');
   const folderLabelInput = document.getElementById('folderLabelInput');
   const folderUrlInput = document.getElementById('folderUrlInput');
+  const folderUrlField = document.getElementById('folderUrlField');
+  const folderTargetSelect = document.getElementById('folderTargetSelect');
+  const folderTypeSelect = document.getElementById('folderTypeSelect');
   const addFolderMsg = document.getElementById('addFolderMsg');
+
+  const previewOverlay = document.getElementById('previewOverlay');
+  const closePreview = document.getElementById('closePreview');
+  const previewTitle = document.getElementById('previewTitle');
+  const previewBody = document.getElementById('previewBody');
+
+  const openAddFile = document.getElementById('openAddFile');
+  const addFileOverlay = document.getElementById('addFileOverlay');
+  const closeAddFile = document.getElementById('closeAddFile');
+  const cancelAddFile = document.getElementById('cancelAddFile');
+  const submitAddFile = document.getElementById('submitAddFile');
+  const fileLabelInput = document.getElementById('fileLabelInput');
+  const fileDescInput = document.getElementById('fileDescInput');
+  const fileUrlInput = document.getElementById('fileUrlInput');
+  const addFileMsg = document.getElementById('addFileMsg');
+
+  const confirmOverlay = document.getElementById('confirmOverlay');
+  const closeConfirm = document.getElementById('closeConfirm');
+  const cancelConfirm = document.getElementById('cancelConfirm');
+  const confirmConfirm = document.getElementById('confirmConfirm');
+  const confirmMsg = document.getElementById('confirmMsg');
 
   const browseOverlay = document.getElementById('browseOverlay');
   const closeBrowse = document.getElementById('closeBrowse');
@@ -874,46 +1352,109 @@
     return ZENITH_CONFIG.firebaseDbUrl && !ZENITH_CONFIG.firebaseDbUrl.includes('MASUKKAN');
   }
 
-  // Shared folder list (Firebase Realtime Database) — everyone who opens
-  // Zenith Hub sees the same list. Falls back to this browser only
-  // (localStorage) if firebaseDbUrl hasn't been configured yet.
-  async function getSavedFolders(){
+  // Shared lists (Firebase Realtime Database) — everyone who opens Zenith
+  // Hub sees the same data. Falls back to this browser only (localStorage)
+  // if firebaseDbUrl hasn't been configured yet. One store per Firebase
+  // path so Folder Luar, Berkas Utama folders, and Berkas Utama files never mix.
+  function makeStore(dbPath, localKey){
+    return {
+      async getAll(){
+        if (firebaseReady()){
+          try{
+            const res = await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/${dbPath}.json`);
+            const data = await res.json();
+            if (!data) return [];
+            return Object.keys(data).map(key => ({ ...data[key], id: key }));
+          } catch(e){
+            return [];
+          }
+        }
+        try{ return JSON.parse(localStorage.getItem(localKey) || '[]'); }
+        catch(e){ return []; }
+      },
+      async add(entry){
+        if (firebaseReady()){
+          const { id, ...rest } = entry;
+          await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/${dbPath}.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(rest)
+          });
+          return;
+        }
+        const list = await this.getAll();
+        list.push(entry);
+        localStorage.setItem(localKey, JSON.stringify(list));
+      },
+      async remove(id){
+        if (firebaseReady()){
+          await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/${dbPath}/${id}.json`, { method: 'DELETE' });
+          return;
+        }
+        const list = (await this.getAll()).filter(x => x.id !== id);
+        localStorage.setItem(localKey, JSON.stringify(list));
+      }
+    };
+  }
+
+  const outerFolderStore = makeStore('folders', 'zenithHubFolders');
+  const mainFolderStore = makeStore('mainFolders', 'zenithHubMainFolders');
+  const mainFileStore = makeStore('mainFiles', 'zenithHubMainFiles');
+
+  async function getSavedFolders(){ return outerFolderStore.getAll(); }
+  async function addSavedFolder(entry){ return outerFolderStore.add({ name: entry.name, folderId: entry.folderId, type: entry.type || 'drive' }); }
+  async function deleteSavedFolder(id){ return outerFolderStore.remove(id); }
+
+  // Session check — true while a Berkas Utama password session is active.
+  // Used to decide whether to show admin-only controls (e.g. adding items
+  // into a manual folder) inside the browse modal, regardless of which
+  // panel (Folder Luar or Berkas Utama) the folder happened to be opened from.
+  function isMainUnlocked(){
+    const until = Number(sessionStorage.getItem(SESSION_KEY) || 0);
+    return !!(until && Date.now() < until);
+  }
+
+  // Items inside a MANUAL folder (one not backed by a real Drive folder).
+  // Stored per-folder under manualItems/<folderId> in Firebase (or a
+  // matching localStorage key as a fallback), so each manual folder has
+  // its own independent list of files / sub-folders.
+  async function getManualItems(folderId){
     if (firebaseReady()){
       try{
-        const res = await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders.json`);
+        const res = await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/manualItems/${folderId}.json`);
         const data = await res.json();
         if (!data) return [];
         return Object.keys(data).map(key => ({ ...data[key], id: key }));
-      } catch(e){
-        return [];
-      }
+      } catch(e){ return []; }
     }
-    try{ return JSON.parse(localStorage.getItem(FOLDERS_KEY) || '[]'); }
+    try{ return JSON.parse(localStorage.getItem('zenithHubManualItems_' + folderId) || '[]'); }
     catch(e){ return []; }
   }
-
-  async function addSavedFolder(entry){
+  async function addManualItem(folderId, item){
     if (firebaseReady()){
-      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders.json`, {
+      const { id, ...rest } = item;
+      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/manualItems/${folderId}.json`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: entry.name, folderId: entry.folderId })
+        body: JSON.stringify(rest)
       });
       return;
     }
-    const list = await getSavedFolders();
-    list.push(entry);
-    localStorage.setItem(FOLDERS_KEY, JSON.stringify(list));
+    const list = await getManualItems(folderId);
+    list.push(item);
+    localStorage.setItem('zenithHubManualItems_' + folderId, JSON.stringify(list));
   }
-
-  async function deleteSavedFolder(id){
+  async function removeManualItem(folderId, itemId){
     if (firebaseReady()){
-      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/folders/${id}.json`, { method: 'DELETE' });
+      await fetch(`${ZENITH_CONFIG.firebaseDbUrl}/manualItems/${folderId}/${itemId}.json`, { method: 'DELETE' });
       return;
     }
-    const list = (await getSavedFolders()).filter(x => x.id !== id);
-    localStorage.setItem(FOLDERS_KEY, JSON.stringify(list));
+    const list = (await getManualItems(folderId)).filter(x => x.id !== itemId);
+    localStorage.setItem('zenithHubManualItems_' + folderId, JSON.stringify(list));
   }
+
+  function isImageName(name){ return /\.(jpe?g|png|gif|webp|bmp|svg)$/i.test((name||'').trim()); }
+  function isPdfName(name){ return /\.pdf$/i.test((name||'').trim()); }
 
   function extractFolderId(url){
     if (!url) return null;
@@ -944,80 +1485,178 @@
 
   let foldersCache = []; // last-loaded shared folder list, so search filtering is instant
 
-  async function renderFiles(filter){
+  /* ---------- Folder Luar (open access, dynamic folders) ---------- */
+  async function renderOuterFiles(filter){
     const q = (filter || '').trim().toLowerCase();
-    fileGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Memuat...</div>`;
+    outerGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Memuat...</div>`;
 
     foldersCache = await getSavedFolders();
+    outerGrid.innerHTML = '';
 
-    fileGrid.innerHTML = '';
+    const items = foldersCache.filter(f =>
+      !q || f.name.toLowerCase().includes(q)
+    );
+    outerEmptyState.style.display = items.length ? 'none' : 'block';
+
+    items.forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.style.cursor = 'pointer';
+      const badge = f.type === 'manual' ? 'Manual' : 'Drive';
+      div.innerHTML = `
+        <span class="card-badge">${badge}</span>
+        <div class="card-icon">📁</div>
+        <h3>${f.name}</h3>
+        <p>Ketuk untuk melihat isi folder</p>
+        <span class="open">Buka Folder ${openIconSVG()}</span>
+        <span class="card-del" title="Hapus dari daftar">&times;</span>
+      `;
+      div.querySelector('.open').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
+      div.querySelector('h3').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
+      div.querySelector('.card-icon').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
+      div.querySelector('.card-del').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDeleteConfirm(f.id, f.name);
+      });
+      outerGrid.appendChild(div);
+    });
+  }
+
+  /* ---------- Berkas Utama (password-locked: manual + dynamic files/folders) ---------- */
+  async function renderMainFiles(filter){
+    const q = (filter || '').trim().toLowerCase();
+    mainGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Memuat...</div>`;
+
+    const [dynamicFiles, dynamicFolders] = await Promise.all([
+      mainFileStore.getAll(),
+      mainFolderStore.getAll()
+    ]);
+
+    mainGrid.innerHTML = '';
+
     const manual = ZENITH_CONFIG.files.map(f => ({...f, kind:'manual'}));
-    const dynamic = foldersCache.map(f => ({...f, kind:'folder', icon:'📁'}));
-    const all = [...dynamic, ...manual];
+    const files = dynamicFiles.map(f => ({...f, kind:'file'}));
+    const folders = dynamicFolders.map(f => ({...f, kind:'folder'}));
+    const all = [...folders, ...files, ...manual];
 
     const items = all.filter(f =>
       !q || f.name.toLowerCase().includes(q) || (f.desc || '').toLowerCase().includes(q)
     );
-    emptyState.style.display = items.length ? 'none' : 'block';
+    mainEmptyState.style.display = items.length ? 'none' : 'block';
 
     items.forEach(f => {
       if (f.kind === 'folder'){
         const div = document.createElement('div');
         div.className = 'card';
         div.style.cursor = 'pointer';
+        const badge = f.type === 'manual' ? 'Manual' : 'Drive';
         div.innerHTML = `
-          <span class="card-badge">Drive</span>
+          <span class="card-badge">${badge}</span>
           <div class="card-icon">📁</div>
           <h3>${f.name}</h3>
           <p>Ketuk untuk melihat isi folder</p>
           <span class="open">Buka Folder ${openIconSVG()}</span>
           <span class="card-del" title="Hapus dari daftar">&times;</span>
         `;
-        div.querySelector('.open').addEventListener('click', () => browseFolder(f.folderId, f.name));
-        div.querySelector('h3').addEventListener('click', () => browseFolder(f.folderId, f.name));
-        div.querySelector('.card-icon').addEventListener('click', () => browseFolder(f.folderId, f.name));
+        div.querySelector('.open').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
+        div.querySelector('h3').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
+        div.querySelector('.card-icon').addEventListener('click', () => browseFolder(f.folderId, f.name, f.type || 'drive'));
         div.querySelector('.card-del').addEventListener('click', (e) => {
           e.stopPropagation();
-          openDeleteConfirm(f.id, f.name);
+          openSimpleConfirm(`Hapus folder "${f.name}" dari Berkas Utama?`, async () => {
+            await mainFolderStore.remove(f.id);
+            renderMainFiles(searchInputMain.value);
+          });
         });
-        fileGrid.appendChild(div);
-      } else {
-        const a = document.createElement('a');
-        a.className = 'card';
-        a.href = f.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.innerHTML = `
-          <div class="card-icon">${f.icon || '📄'}</div>
-          <h3>${f.name}</h3>
-          <p>${f.desc || ''}</p>
-          <span class="open">Buka ${openIconSVG()}</span>
-        `;
-        fileGrid.appendChild(a);
+        mainGrid.appendChild(div);
+        return;
       }
+
+      const hasPreview = f.preview && f.preview.trim();
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = f.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = `
+        <div class="card-icon${hasPreview ? ' has-preview' : ''}">${hasPreview ? `<img src="${f.preview}" alt="" loading="lazy">` : (f.icon || '📄')}</div>
+        <h3>${f.name}</h3>
+        <p>${f.desc || ''}</p>
+        <span class="open">Buka ${openIconSVG()}</span>
+        ${f.kind === 'file' ? '<span class="card-del" title="Hapus dari daftar">&times;</span>' : ''}
+      `;
+      if (f.kind === 'file'){
+        const delBtn = a.querySelector('.card-del');
+        delBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openSimpleConfirm(`Hapus berkas "${f.name}" dari Berkas Utama?`, async () => {
+            await mainFileStore.remove(f.id);
+            renderMainFiles(searchInputMain.value);
+          });
+        });
+      }
+      mainGrid.appendChild(a);
     });
   }
 
-  /* ---------- Add-folder modal ---------- */
+  /* ---------- Add-folder modal (only reachable from inside Berkas Utama;
+     admin chooses where the new folder ends up via "Taruh Di") ---------- */
+  function updateFolderTypeUI(){
+    folderUrlField.style.display = folderTypeSelect.value === 'manual' ? 'none' : 'block';
+  }
+
   function showAddOverlay(){
+    addFolderTitle.textContent = 'Tambah Folder';
+    addFolderSub.textContent = 'Buat folder baru dan pilih ke mana folder ini ditaruh serta tipenya.';
     addOverlay.classList.add('visible');
     addFolderMsg.textContent = '';
     folderLabelInput.value = '';
     folderUrlInput.value = '';
+    folderTargetSelect.value = 'outer';
+    folderTypeSelect.value = 'drive';
+    updateFolderTypeUI();
     folderLabelInput.focus();
   }
   function hideAddOverlay(){ addOverlay.classList.remove('visible'); }
 
-  openAddFolder.addEventListener('click', showAddOverlay);
+  openAddMainFolder.addEventListener('click', showAddOverlay);
   closeAddFolder.addEventListener('click', hideAddOverlay);
   cancelAddFolder.addEventListener('click', hideAddOverlay);
   addOverlay.addEventListener('click', (e) => { if (e.target === addOverlay) hideAddOverlay(); });
+  folderTypeSelect.addEventListener('change', updateFolderTypeUI);
 
   submitAddFolder.addEventListener('click', async () => {
     const label = folderLabelInput.value.trim();
+    const target = folderTargetSelect.value; // 'outer' | 'main'
+    const type = folderTypeSelect.value; // 'drive' | 'manual'
+
+    if (!label){
+      addFolderMsg.textContent = 'Isi nama foldernya dulu.';
+      return;
+    }
+
+    if (type === 'manual'){
+      // Manual folder: no Drive link needed, its contents are added later
+      // from inside Berkas Utama via the browse modal.
+      const folderId = 'm_' + Date.now();
+      const entry = { id: (target === 'main' ? 'mf_' : 'f_') + Date.now(), name: label, folderId, type: 'manual' };
+      if (target === 'main'){
+        await mainFolderStore.add(entry);
+        hideAddOverlay();
+        renderMainFiles(searchInputMain.value);
+      } else {
+        await addSavedFolder(entry);
+        hideAddOverlay();
+        renderOuterFiles(searchInputOuter.value);
+      }
+      return;
+    }
+
+    // Drive-backed folder: needs a valid, reachable Drive folder link.
     const url = folderUrlInput.value.trim();
-    if (!label || !url){
-      addFolderMsg.textContent = 'Isi nama folder dan link Drive-nya dulu.';
+    if (!url){
+      addFolderMsg.textContent = 'Isi link folder Drive-nya dulu, atau pilih tipe Manual.';
       return;
     }
     const folderId = extractFolderId(url);
@@ -1035,9 +1674,16 @@
     try{
       // Verify the folder is reachable before saving it
       await fetchFolderContents(folderId);
-      await addSavedFolder({ id: 'f_' + Date.now(), name: label, folderId });
-      hideAddOverlay();
-      renderFiles(searchInput.value);
+      const entry = { id: (target === 'main' ? 'mf_' : 'f_') + Date.now(), name: label, folderId, type: 'drive' };
+      if (target === 'main'){
+        await mainFolderStore.add(entry);
+        hideAddOverlay();
+        renderMainFiles(searchInputMain.value);
+      } else {
+        await addSavedFolder(entry);
+        hideAddOverlay();
+        renderOuterFiles(searchInputOuter.value);
+      }
     } catch(err){
       addFolderMsg.textContent = 'Tidak bisa membaca folder ini. Pastikan folder dibagikan dengan akses "Siapa saja yang memiliki link", dan API key sudah benar.';
     } finally {
@@ -1046,11 +1692,75 @@
     }
   });
 
+  /* ---------- Add-file modal (Berkas Utama only, single Drive file link) ---------- */
+  function showAddFileOverlay(){
+    addFileOverlay.classList.add('visible');
+    addFileMsg.textContent = '';
+    fileLabelInput.value = '';
+    fileDescInput.value = '';
+    fileUrlInput.value = '';
+    fileLabelInput.focus();
+  }
+  function hideAddFileOverlay(){ addFileOverlay.classList.remove('visible'); }
+
+  openAddFile.addEventListener('click', showAddFileOverlay);
+  closeAddFile.addEventListener('click', hideAddFileOverlay);
+  cancelAddFile.addEventListener('click', hideAddFileOverlay);
+  addFileOverlay.addEventListener('click', (e) => { if (e.target === addFileOverlay) hideAddFileOverlay(); });
+
+  submitAddFile.addEventListener('click', async () => {
+    const label = fileLabelInput.value.trim();
+    const desc = fileDescInput.value.trim();
+    const url = fileUrlInput.value.trim();
+    if (!label || !url){
+      addFileMsg.textContent = 'Isi nama berkas dan link Drive-nya dulu.';
+      return;
+    }
+    submitAddFile.textContent = 'Menambahkan...';
+    submitAddFile.disabled = true;
+    try{
+      await mainFileStore.add({ id: 'fl_' + Date.now(), name: label, desc, url, icon: '📄' });
+      hideAddFileOverlay();
+      renderMainFiles(searchInputMain.value);
+    } catch(err){
+      addFileMsg.textContent = 'Gagal menambahkan berkas. Coba lagi.';
+    } finally {
+      submitAddFile.textContent = 'Tambahkan';
+      submitAddFile.disabled = false;
+    }
+  });
+
+  /* ---------- Simple confirm modal (Berkas Utama delete — no password, already inside locked area) ---------- */
+  let pendingConfirmAction = null;
+
+  function openSimpleConfirm(message, onConfirm){
+    confirmMsg.textContent = message;
+    pendingConfirmAction = onConfirm;
+    confirmOverlay.classList.add('visible');
+  }
+  function hideSimpleConfirm(){
+    confirmOverlay.classList.remove('visible');
+    pendingConfirmAction = null;
+  }
+  closeConfirm.addEventListener('click', hideSimpleConfirm);
+  cancelConfirm.addEventListener('click', hideSimpleConfirm);
+  confirmOverlay.addEventListener('click', (e) => { if (e.target === confirmOverlay) hideSimpleConfirm(); });
+  confirmConfirm.addEventListener('click', async () => {
+    if (!pendingConfirmAction) return;
+    confirmConfirm.textContent = 'Menghapus...';
+    confirmConfirm.disabled = true;
+    await pendingConfirmAction();
+    confirmConfirm.textContent = 'Hapus';
+    confirmConfirm.disabled = false;
+    hideSimpleConfirm();
+  });
+
+
   /* ---------- Browse-folder modal ---------- */
-  let browseStack = []; // [{id, name}, ...] breadcrumb trail
+  let browseStack = []; // [{id, name, type}, ...] breadcrumb trail
 
   async function fetchFolderContents(folderId){
-    const fields = 'files(id,name,mimeType,webViewLink,webContentLink,iconLink)';
+    const fields = 'files(id,name,mimeType,webViewLink,webContentLink,iconLink,thumbnailLink)';
     const q = encodeURIComponent(`'${folderId}' in parents and trashed = false`);
     const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&orderBy=folder,name&key=${ZENITH_CONFIG.driveApiKey}`;
     const res = await fetch(url);
@@ -1058,6 +1768,31 @@
     const data = await res.json();
     return data.files || [];
   }
+
+  /* ---------- Preview lightbox (images & PDFs open in-place instead of a new tab) ---------- */
+  function openPreview(kind, src, name){
+    previewTitle.textContent = name || 'Pratinjau';
+    previewBody.innerHTML = '';
+    if (kind === 'image'){
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = name || '';
+      previewBody.appendChild(img);
+    } else if (kind === 'pdf'){
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      previewBody.appendChild(frame);
+    } else {
+      previewBody.innerHTML = `<div class="preview-fallback">Berkas ini tidak bisa dipratinjau langsung. <br><a href="${src}" target="_blank" rel="noopener noreferrer">Buka di tab baru</a></div>`;
+    }
+    previewOverlay.classList.add('visible');
+  }
+  function hidePreview(){
+    previewOverlay.classList.remove('visible');
+    previewBody.innerHTML = '';
+  }
+  closePreview.addEventListener('click', hidePreview);
+  previewOverlay.addEventListener('click', (e) => { if (e.target === previewOverlay) hidePreview(); });
 
   function renderBreadcrumbs(){
     breadcrumbs.innerHTML = '';
@@ -1088,38 +1823,80 @@
     renderBreadcrumbs();
     browseList.innerHTML = `<div class="browse-loading"><div class="spinner"></div>Membaca isi folder...</div>`;
 
+    if (current.type === 'manual'){
+      await loadManualFolder(current);
+    } else {
+      await loadDriveFolder(current);
+    }
+  }
+
+  async function loadDriveFolder(current){
     try{
       const files = await fetchFolderContents(current.id);
+      browseList.innerHTML = '';
+
       if (!files.length){
         browseList.innerHTML = `<div class="browse-empty">Folder ini kosong.</div>`;
         return;
       }
-      browseList.innerHTML = '';
+
       files.forEach(f => {
         const isFolder = f.mimeType === 'application/vnd.google-apps.folder';
+        const isImage = !isFolder && f.mimeType && f.mimeType.startsWith('image/');
+        const isPdf = !isFolder && f.mimeType === 'application/pdf';
         const row = document.createElement('div');
         row.className = 'browse-item' + (isFolder ? ' is-folder' : '');
 
         const viewUrl = isFolder ? null : `https://drive.google.com/file/d/${f.id}/view`;
         const downloadUrl = isFolder ? null : (f.webContentLink || `https://drive.google.com/uc?export=download&id=${f.id}`);
         const isGoogleNative = f.mimeType && f.mimeType.startsWith('application/vnd.google-apps') && !isFolder;
+        const hasThumb = !isFolder && f.thumbnailLink;
 
         row.innerHTML = `
-          <span class="bi-icon">${iconForMime(f.mimeType || '')}</span>
+          <span class="bi-icon${hasThumb ? ' has-thumb' : ''}">${hasThumb ? `<img src="${f.thumbnailLink}" alt="" loading="lazy">` : iconForMime(f.mimeType || '')}</span>
           <span class="bi-name">${f.name}</span>
-          <span class="bi-actions">
-            ${isFolder
-              ? `<span class="enter-hint">Buka &rarr;</span>`
-              : `<a href="${viewUrl}" target="_blank" rel="noopener noreferrer">Lihat</a>` +
-                (isGoogleNative ? '' : `<a href="${downloadUrl}" target="_blank" rel="noopener noreferrer">Unduh</a>`)
-            }
-          </span>
+          <span class="bi-actions"></span>
         `;
+        const actions = row.querySelector('.bi-actions');
+
         if (isFolder){
+          const hint = document.createElement('span');
+          hint.className = 'enter-hint';
+          hint.textContent = 'Buka →';
+          actions.appendChild(hint);
           row.addEventListener('click', () => {
-            browseStack.push({ id: f.id, name: f.name });
+            browseStack.push({ id: f.id, name: f.name, type: 'drive' });
             loadCurrentFolder();
           });
+        } else {
+          const viewLink = document.createElement('a');
+          viewLink.textContent = 'Lihat';
+          if (isImage || isPdf){
+            // In-place preview: enlarged image, or embedded PDF viewer — no new tab.
+            viewLink.href = '#';
+            viewLink.addEventListener('click', (e) => {
+              e.preventDefault();
+              if (isImage){
+                const bigThumb = f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+/, '=s1600') : `https://drive.google.com/uc?export=view&id=${f.id}`;
+                openPreview('image', bigThumb, f.name);
+              } else {
+                openPreview('pdf', `https://drive.google.com/file/d/${f.id}/preview`, f.name);
+              }
+            });
+          } else {
+            viewLink.href = viewUrl;
+            viewLink.target = '_blank';
+            viewLink.rel = 'noopener noreferrer';
+          }
+          actions.appendChild(viewLink);
+          if (!isGoogleNative){
+            const dl = document.createElement('a');
+            dl.textContent = 'Unduh';
+            dl.href = downloadUrl;
+            dl.target = '_blank';
+            dl.rel = 'noopener noreferrer';
+            actions.appendChild(dl);
+          }
         }
         browseList.appendChild(row);
       });
@@ -1128,8 +1905,171 @@
     }
   }
 
-  function browseFolder(folderId, name){
-    browseStack = [{ id: folderId, name }];
+  /* ---------- Manual folder (no real Drive folder — items are added by
+     hand from inside Berkas Utama, and stored per-folder). ---------- */
+  async function loadManualFolder(current){
+    const admin = isMainUnlocked();
+    let items = [];
+    try{
+      items = await getManualItems(current.id);
+    } catch(e){ /* fall through with empty list */ }
+
+    browseList.innerHTML = '';
+
+    if (admin){
+      browseList.appendChild(buildManualAddRow(current));
+    }
+
+    if (!items.length){
+      const empty = document.createElement('div');
+      empty.className = 'browse-empty';
+      empty.textContent = admin ? 'Folder ini masih kosong. Tambahkan berkas atau sub-folder di atas.' : 'Folder ini kosong.';
+      browseList.appendChild(empty);
+      return;
+    }
+
+    // Folders first, then files, alphabetically within each group.
+    items.sort((a, b) => {
+      if ((a.kind === 'folder') !== (b.kind === 'folder')) return a.kind === 'folder' ? -1 : 1;
+      return (a.name || '').localeCompare(b.name || '');
+    });
+
+    items.forEach(it => {
+      const isFolder = it.kind === 'folder';
+      const isImage = !isFolder && isImageName(it.name || it.url);
+      const isPdf = !isFolder && isPdfName(it.name || it.url);
+      const row = document.createElement('div');
+      row.className = 'browse-item' + (isFolder ? ' is-folder' : '');
+
+      row.innerHTML = `
+        <span class="bi-icon">${isFolder ? '📁' : (isImage ? '🖼️' : (isPdf ? '📕' : '📄'))}</span>
+        <span class="bi-name">${it.name}</span>
+        <span class="bi-actions"></span>
+      `;
+      const actions = row.querySelector('.bi-actions');
+
+      if (isFolder){
+        const hint = document.createElement('span');
+        hint.className = 'enter-hint';
+        hint.textContent = 'Buka →';
+        actions.appendChild(hint);
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('.bi-del')) return;
+          browseStack.push({ id: it.id, name: it.name, type: 'manual' });
+          loadCurrentFolder();
+        });
+      } else {
+        const viewLink = document.createElement('a');
+        viewLink.textContent = 'Lihat';
+        if (isImage || isPdf){
+          viewLink.href = '#';
+          viewLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openPreview(isImage ? 'image' : 'pdf', it.url, it.name);
+          });
+        } else {
+          viewLink.href = it.url;
+          viewLink.target = '_blank';
+          viewLink.rel = 'noopener noreferrer';
+        }
+        actions.appendChild(viewLink);
+
+        const dl = document.createElement('a');
+        dl.textContent = 'Unduh';
+        dl.href = it.url;
+        dl.target = '_blank';
+        dl.rel = 'noopener noreferrer';
+        actions.appendChild(dl);
+      }
+
+      if (admin){
+        const del = document.createElement('span');
+        del.className = 'bi-del';
+        del.textContent = '✕';
+        del.title = 'Hapus dari folder';
+        del.style.cssText = 'cursor:pointer;color:var(--silver-dim);padding:5px 8px;';
+        del.addEventListener('mouseenter', () => del.style.color = 'var(--danger)');
+        del.addEventListener('mouseleave', () => del.style.color = 'var(--silver-dim)');
+        del.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await removeManualItem(current.id, it.id);
+          loadManualFolder(current);
+        });
+        actions.appendChild(del);
+      }
+
+      browseList.appendChild(row);
+    });
+  }
+
+  function buildManualAddRow(current){
+    const wrap = document.createElement('div');
+    wrap.className = 'manual-add-row';
+
+    const nameInput = document.createElement('input');
+    nameInput.className = 'man-name';
+    nameInput.placeholder = 'Nama berkas / sub-folder';
+
+    const typeSelect = document.createElement('select');
+    typeSelect.className = 'man-type';
+    typeSelect.innerHTML = `<option value="file">Berkas (link)</option><option value="folder">Sub-folder</option>`;
+
+    const urlInput = document.createElement('input');
+    urlInput.className = 'man-url';
+    urlInput.placeholder = 'Link berkas (gambar, PDF, Drive, dll)';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '+ Tambah';
+
+    const msg = document.createElement('div');
+    msg.className = 'manual-add-msg';
+
+    typeSelect.addEventListener('change', () => {
+      urlInput.style.display = typeSelect.value === 'folder' ? 'none' : 'block';
+    });
+
+    btn.addEventListener('click', async () => {
+      const name = nameInput.value.trim();
+      const kind = typeSelect.value;
+      const url = urlInput.value.trim();
+      if (!name){
+        msg.textContent = 'Isi nama dulu.';
+        return;
+      }
+      if (kind === 'file' && !url){
+        msg.textContent = 'Isi link berkasnya dulu.';
+        return;
+      }
+      msg.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Menambahkan...';
+      try{
+        const item = kind === 'folder'
+          ? { id: 'm_' + Date.now(), name, kind: 'folder' }
+          : { id: 'i_' + Date.now(), name, kind: 'file', url };
+        await addManualItem(current.id, item);
+        nameInput.value = '';
+        urlInput.value = '';
+        loadManualFolder(current);
+      } catch(e){
+        msg.textContent = 'Gagal menambahkan, coba lagi.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Tambah';
+      }
+    });
+
+    wrap.appendChild(nameInput);
+    wrap.appendChild(typeSelect);
+    wrap.appendChild(urlInput);
+    wrap.appendChild(btn);
+    wrap.appendChild(msg);
+    return wrap;
+  }
+
+  function browseFolder(folderId, name, type){
+    browseStack = [{ id: folderId, name, type: type || 'drive' }];
     browseOverlay.classList.add('visible');
     loadCurrentFolder();
   }
@@ -1171,64 +2111,121 @@
     confirmDelete.textContent = 'Hapus';
     confirmDelete.disabled = false;
     hideDeleteConfirm();
-    renderFiles(searchInput.value);
+    renderOuterFiles(searchInputOuter.value);
   });
 
   deletePwInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') confirmDelete.click();
   });
 
-  function unlock(){
-    gate.style.display = 'none';
+  /* ---------- Screen switching: Intro <-> Hub ---------- */
+  function showHub(startPanel){
+    intro.style.display = 'none';
     hub.classList.add('visible');
-    renderFiles();
+    renderOuterFiles();
+    if (startPanel === 'main'){
+      showMainPanel();
+    } else {
+      showOuterPanel();
+    }
+  }
+
+  function showIntro(){
+    hub.classList.remove('visible');
+    intro.style.display = 'flex';
+  }
+
+  introToOuter.addEventListener('click', () => showHub('outer'));
+  introToMain.addEventListener('click', () => showHub('main'));
+  backToIntro.addEventListener('click', showIntro);
+
+  /* ---------- Panel switching (Folder Luar shown by default; Berkas Utama
+     is only reachable via the small admin dot or the intro's admin link —
+     it never appears as an inviting, clearly-labelled tab). ---------- */
+  function showOuterPanel(){
+    panelOuter.classList.add('active');
+    panelMain.classList.remove('active');
+  }
+
+  function showMainPanel(){
+    panelOuter.classList.remove('active');
+    panelMain.classList.add('active');
+    const until = Number(sessionStorage.getItem(SESSION_KEY) || 0);
+    if (until && Date.now() < until){
+      openMainContent();
+    } else {
+      sessionStorage.removeItem(SESSION_KEY);
+      showMainGate();
+    }
+  }
+
+  adminAccessBtn.addEventListener('click', showMainPanel);
+  backToOuterFromMain.addEventListener('click', showOuterPanel);
+
+  /* ---------- Berkas Utama gate (scoped to its own panel) ---------- */
+  function showMainGate(){
+    mainGateCard.style.display = 'block';
+    mainContent.style.display = 'none';
+    mainPwInput.value = '';
+    mainGateError.textContent = '';
+    mainPwInput.focus();
+  }
+
+  function openMainContent(){
+    mainGateCard.style.display = 'none';
+    mainContent.style.display = 'block';
+    renderMainFiles();
     if (ZENITH_CONFIG.sessionMinutes > 0){
       const until = Date.now() + ZENITH_CONFIG.sessionMinutes * 60000;
       sessionStorage.setItem(SESSION_KEY, String(until));
     }
   }
 
-  function lock(){
+  function lockMain(){
     sessionStorage.removeItem(SESSION_KEY);
-    hub.classList.remove('visible');
-    gate.style.display = 'flex';
-    pwInput.value = '';
-    gateError.textContent = '';
-    pwInput.focus();
+    showMainGate();
   }
 
-  gateForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (pwInput.value === ZENITH_CONFIG.password){
-      gateError.textContent = '';
-      unlock();
+  // Handled directly on click/Enter (not via the form's native "submit"
+  // event) so this still works inside sandboxed previews/iframes that
+  // block real form submission.
+  function attemptMainLogin(){
+    if (mainPwInput.value === ZENITH_CONFIG.password){
+      mainGateError.textContent = '';
+      openMainContent();
     } else {
-      gateError.textContent = 'Kata sandi salah. Coba lagi.';
-      const card = document.querySelector('.gate-card');
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-      pwInput.value = '';
-      pwInput.focus();
+      mainGateError.textContent = 'Kata sandi salah. Coba lagi.';
+      mainGateCard.classList.remove('shake');
+      void mainGateCard.offsetWidth;
+      mainGateCard.classList.add('shake');
+      mainPwInput.value = '';
+      mainPwInput.focus();
+    }
+  }
+  mainGateSubmitBtn.addEventListener('click', attemptMainLogin);
+  mainPwInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      attemptMainLogin();
     }
   });
-
-  togglePw.addEventListener('click', () => {
-    const isPw = pwInput.type === 'password';
-    pwInput.type = isPw ? 'text' : 'password';
-    togglePw.textContent = isPw ? 'SEMBUNYIKAN' : 'LIHAT';
+  // Safety net: if a real submit event does fire (normal, non-sandboxed
+  // browsers), handle it the same way instead of letting the page reload.
+  mainGateForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    attemptMainLogin();
   });
 
-  lockBtn.addEventListener('click', lock);
+  lockMainBtn.addEventListener('click', lockMain);
 
-  searchInput.addEventListener('input', (e) => renderFiles(e.target.value));
+  searchInputOuter.addEventListener('input', (e) => renderOuterFiles(e.target.value));
+  searchInputMain.addEventListener('input', (e) => renderMainFiles(e.target.value));
 
-  // Auto-unlock if a valid session already exists
+  // If a Berkas Utama session has expired, clear it so the next visit
+  // to that panel asks for the password again.
   (function init(){
     const until = Number(sessionStorage.getItem(SESSION_KEY) || 0);
-    if (until && Date.now() < until){
-      unlock();
-    } else {
+    if (!until || Date.now() >= until){
       sessionStorage.removeItem(SESSION_KEY);
     }
   })();
