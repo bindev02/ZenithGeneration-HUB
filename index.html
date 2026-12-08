@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zenith Generation</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="theme-color" content="#16296b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-gate="0" data-bg="light" data-slide="0">
+
+<!-- ============ LOADING (logo retak -> terisi -> meledak jadi gerbang) ============ -->
+<div id="loader">
+  <div class="loader-logo-wrap" id="logoWrap">
+    <img class="ghost" src="assets/logo.png" alt="">
+    <div class="cracks" id="cracks"></div>
+    <div class="shards" id="shardBox"></div>
+    <div id="hitFlash"></div>
+    <div class="shock" id="shock"></div>
+    <div class="boom-flash" id="boomFlash"></div>
+  </div>
+  <div class="loader-percent" id="pctBox"><span id="percent">0</span>%</div>
+  <div id="starLayer"></div>
+</div>
+
+<!-- ============ BACKGROUND FULL (3 lapisan) ============ -->
+<div class="bg" id="bg-light"></div>
+<div class="bg" id="bg-dark"></div>
+<div class="bg" id="bg-sky"></div>
+
+<!-- ============ GERBANG BIRU ============ -->
+<div class="wing wing-left"><img src="assets/wing.png" alt=""></div>
+<div class="wing wing-right"><img src="assets/wing.png" alt=""></div>
+
+<!-- ============ BAR NAVIGASI ATAS (menu kiri, logo kanan) ============ -->
+<header class="topbar" id="topbar">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav class="tb-links" id="tbLinks" aria-label="Navigasi">
+    <button data-go="home">HOME</button>
+    <button data-go="philosophy">PHILOSOPHY</button>
+    <button data-go="mascot">MASCOT</button>
+    <button data-go="zenithius">ZENITHIUS</button>
+    <button data-go="documentation">DOCUMENTATION</button>
+  </nav>
+  <button class="tb-logo" data-go="home" aria-label="Zenith Generation"><img src="assets/logo.png" alt="Zenith Generation"></button>
+</header>
+
+<main id="stage">
+
+  <!-- ===== SLIDE 1 : OPENING ===== -->
+  <section class="slide" data-gates="1" data-bgs="light">
+    <div class="center">
+      <img class="logo float" src="assets/logo.png" alt="Logo">
+      <p class="school glow-text" data-cfg="school"></p>
+      <h1 class="title"><span class="t-zenith glow-text" data-cfg="titleTop"></span><span class="t-generation" data-cfg="titleBottom"></span></h1>
+      <p class="tagline glow-text" data-cfg="tagline"></p>
+    </div>
+    <div class="scroll-hint">scroll<i></i></div>
+  </section>
+
+  <!-- ===== SLIDE 2 : GENERATION OVERVIEW ===== -->
+  <section class="slide" data-gates="2" data-bgs="light">
+    <header class="overview-head"><span data-cfg="overviewTitle"></span></header>
+    <div class="center">
+      <img class="logo logo-sm float" src="assets/logo.png" alt="Logo">
+      <p class="mini-title glow-text"><span data-cfg="titleTop"></span><br><span data-cfg="titleBottom"></span></p>
+    </div>
+    <div class="scroll-hint">scroll<i></i></div>
+  </section>
+
+  <!-- ===== SLIDE 3 : LANDASAN / VISI / MISI (3 step, diisi dari config.js) ===== -->
+  <section class="slide" id="panels" data-steps="3" data-gates="2" data-bgs="light">
+    <header class="overview-head"><span data-cfg="overviewTitle"></span></header>
+    <div class="center panels-wrap">
+      <img class="logo logo-xs" src="assets/logo.png" alt="Logo">
+      <nav class="panel-titles" id="panelTitles"></nav>
+      <div class="shape" id="panelShape"></div>
+      <div class="panel-number" id="panelNumber"></div>
+    </div>
+    <div class="scroll-hint">scroll<i></i></div>
+  </section>
+
+  <!-- ===== SLIDE 4-18 : LOGO PHILOSOPHY (2 step: intro logo -> bagian-bagian logo, diisi dari config.js) ===== -->
+  <section class="slide" id="philosophy" data-steps="2" data-gates="off,off" data-bgs="dark,dark">
+    <div class="phil" id="phil">
+      <h2 class="phil-intro-title" data-cfg="philosophyIntroTitle"></h2>
+
+      <div class="phil-img-wrap">
+        <div class="phil-glow"></div>
+        <img class="phil-intro-img float" id="philIntroImg" alt="Logo">
+        <img class="phil-part-img float" id="philImg" alt="">
+      </div>
+
+      <div class="phil-copy">
+        <div class="phil-count" id="philCount"></div>
+        <h2 class="phil-title" id="philTitle"></h2>
+        <p class="phil-text" id="philText"></p>
+      </div>
+
+      <button class="tri tri-prev" id="philPrev" aria-label="Sebelumnya"><i></i></button>
+      <button class="tri tri-next" id="philNext" aria-label="Berikutnya"><i></i></button>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 5 : OUR MASCOT (slide 19-21) ===== -->
+  <section class="slide" id="mascot" data-steps="2" data-gates="off,1" data-bgs="light,light">
+    <div class="center mascot-center">
+      <div class="mascot-stack">
+        <img class="m-logo" src="assets/logo.png" alt="Logo">
+        <img class="m-mascot mascot-img" alt="Maskot">
+      </div>
+      <h2 class="mascot-title glow-text">OUR MASCOT</h2>
+    </div>
+    <div class="scroll-hint">scroll<i></i></div>
+  </section>
+
+  <!-- =====================================================
+       SCROLL BIASA : dari GENERATION LEADER sampai DOCUMENTATION
+       (satu halaman yang di-scroll normal, tetap menyambung)
+       ===================================================== -->
+  <section class="slide flow" id="flow" tabindex="0" data-gates="1" data-bgs="sky" data-bg-delay="1500">
+
+    <!-- ===== AETHER ZENITHIUS (halaman langit, bagian atas) ===== -->
+    <div class="fsec aether-sec" id="aether">
+      <div class="aether-sky"></div>
+      <div class="aether">
+        <div class="aether-mascot"><img class="mascot-img am-a" alt="Maskot"><img class="am-b" id="aetherImg" alt="Maskot Aether Zenithius"></div>
+        <div class="aether-copy">
+          <h2 class="aether-title" data-cfg="aetherTitle"></h2>
+          <p class="aether-text" data-cfg="aetherText"></p>
+        </div>
+      </div>
+      <!-- SEKAT: halaman berikutnya sudah terlihat sebelum di-scroll -->
+      <a class="sekat-label" href="#leader" data-scroll="leader"><span>GENERATION LEADER</span><i></i></a>
+    </div>
+
+    <!-- =====================================================
+         FOTO-FOTO DIISI OTOMATIS DARI js/config.js  (bagian "people")
+         Di sini hanya judul & wadahnya.
+         ===================================================== -->
+
+    <!-- ===== BAGIAN TURUN DARI LANGIT: Leader -> Members (latar berubah bertahap) ===== -->
+    <div class="descent">
+
+    <!-- ===== GENERATION LEADER ===== -->
+    <div class="fsec people" id="leader">
+      <h2 class="slide-title rv"><span class="t1">GENERATION</span> <span class="t2">LEADER</span>.</h2>
+      <div class="pgrid" data-people="leader"></div>
+    </div>
+
+    <!-- ===== OUR PRIME ZENITHIUS (3 + 3, dipisah) ===== -->
+    <div class="fsec people" id="prime">
+      <h2 class="slide-title rv"><span class="t1">OUR</span> <span class="t2">PRIME ZENITHIUS</span>.</h2>
+      <div class="pgrid" data-people="primeA"></div>
+      <div class="pdivider rv"><i></i></div>
+      <div class="pgrid" data-people="primeB"></div>
+    </div>
+
+    <!-- ===== ZENITH SECRETARY ===== -->
+    <div class="fsec people" id="secretary">
+      <h2 class="slide-title rv"><span class="t1">ZENITH</span> <span class="t2">SECRETARY</span>.</h2>
+      <div class="pgrid wide" data-people="secretary"></div>
+    </div>
+
+    <!-- ===== GENERATION MEMBERS ===== -->
+    <div class="fsec people" id="members">
+      <h2 class="slide-title rv"><span class="t1">GENERATION</span> <span class="t2">MEMBERS</span>.</h2>
+      <div class="pgrid wide" data-people="members"></div>
+    </div>
+
+    </div><!-- /descent -->
+
+    <!-- ===== DOCUMENTATION : langit bintang penutup ===== -->
+    <div class="fsec docs-night" id="docs">
+      <div class="night-stars" id="nightStars"></div>
+      <h2 class="slide-title rv"><span class="t2">DOCUMENTATION</span>.</h2>
+      <div class="docs-grid rv" id="docsGrid"></div>
+      <div class="social rv" id="social"></div>
+      <footer class="copyright rv" data-cfg="copyright"></footer>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

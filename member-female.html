@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FEMALE MEMBER - Zenith Generation</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page" data-gate="1" data-bg="sky">
+<div class="bg" id="bg-sky"></div>
+<div class="wing wing-left"><img src="assets/wing.png" alt=""></div>
+<div class="wing wing-right"><img src="assets/wing.png" alt=""></div>
+
+<header class="topbar">
+  <a class="tb-back" href="index.html" onclick="if(history.length<2||window.opener){window.close();return false}">&larr; KEMBALI</a>
+  <a class="tb-logo" href="index.html" aria-label="Zenith Generation"><img src="assets/logo.png" alt="Zenith Generation"></a>
+</header>
+
+<main class="page-main">
+  <h1 class="slide-title"><span class="t1">FEMALE</span> <span class="t2">MEMBER</span>.</h1>
+  <p class="p-count" id="listCount"></p>
+  <!-- isi kotak diatur di js/members.js  (daftar: "female") -->
+  <div class="pgrid profile-grid" data-list="female"></div>
+</main>
+<script src="js/members.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
